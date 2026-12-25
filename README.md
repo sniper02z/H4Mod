@@ -3,15 +3,17 @@
 [![Release](https://img.shields.io/github/v/release/sniper02z/H4Mod)](https://github.com/sniper02z/H4Mod/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**H4Mod v1.3** is a native x86 C++ quality-of-life, AI overhaul, and Quick Combat mod for **Heroes of Might and Magic IV** — verified byte-for-byte on both **GOG Complete 3.0 (`heroes4.exe`)** and **Equilibris 3.51 (`h4mod.exe`)**, loaded cleanly via a `VERSION.dll` proxy with **zero `.exe` patching** and **100% compatibility with [Heroes4GL](https://github.com/sniper02z/H4RMG-Studio) (OpenGL/FSR wrapper)**.
+> **🇷🇺 [Читать описание и инструкцию по установке на русском](#-русская-версия--установка-и-описание)**
+
+**H4Mod v1.3** is a native x86 C++ quality-of-life, AI overhaul, and Quick Combat mod for **Heroes of Might and Magic IV** — verified byte-for-byte on both **GOG Complete 3.0 (`heroes4.exe`)** and **Equilibris 3.51 (`h4mod.exe`)**, loaded cleanly via a `VERSION.dll` proxy with **zero `.exe` patching** and **100% compatibility with Heroes4GL (OpenGL/FSR wrapper)**.
 
 Bundled with **H4Rus**, a lightweight (~600 KB) open-source Russian localization with compact custom Cyrillic bitmap fonts (`Palatino Linotype`), grammatical-case-aware `%placeholder` templates, canonical HoMM 4 terminology, full Equilibris 3.51 balance preservation, and a **1-click in-game language switcher** (`Mods → H4Mod: Language / Язык`) that never overwrites original game files.
 
-> Looking for a modern Random Map Generator & Heroes4GL FSR wrapper for HoMM 4? Check out our companion project: **[H4RMG-Studio](https://github.com/sniper02z/H4RMG-Studio)**.
+> Companion project (Random Map Generator for HoMM 4): **[H4RMG-Studio](https://github.com/sniper02z/H4RMG-Studio)**.
 
 ---
 
-## Features / Возможности
+## Features (EN)
 
 ### Combat & Quick Combat (`combat_hooks.cpp`, `qc_mechanics.cpp`)
 - **Retry / Fight Manually `[X]` Button:** Reject Quick Combat losses on the native Combat Results dialog (click red `[X]` or press `Esc`) to replay the battle manually with zero losses or mana spent.
@@ -25,38 +27,71 @@ Bundled with **H4Rus**, a lightweight (~600 KB) open-source Russian localization
 
 ### UI, Audio & Localization (`panel_menu.cpp`, `equi_ui.cpp`, `H4Rus`)
 - **Live Heroes4GL `Mods` Menu Integration:** Every toggle is injected directly into Heroes4GL's top menu bar (`Mods`), takes effect **immediately without restarting**, and persists to `H4Mod.ini`.
-- **Exact Creature Quantity Ranges (`EN` & `RU`):** Appends exact HoMM 4 engine thresholds to vague stack sizes: `Few (1-4)`, `Several (5-9)`, `Band (10-19)`, `Dozens (20-49)`, `Scores (50-99)`, `Company (100-249)`, `Hundreds (250-499)`, `Host (500-999)`, `Legion (1000-2499)`, `Thousands (2500+)` (and Russian equivalents `Мало (1-4)`..`Тысячи (2500+)`).
+- **Exact Creature Quantity Ranges (`EN` & `RU`):** Appends exact HoMM 4 engine thresholds to vague stack sizes: `Few (1-4)`, `Several (5-9)`, `Band (10-19)`, `Dozens (20-49)`, `Scores (50-99)`, `Company (100-249)`, `Hundreds (250-499)`, `Host (500-999)`, `Legion (1000-2499)`, `Thousands (2500+)` (and Russian `Мало (1-4)`..`Тысячи (2500+)`).
 - **Simultaneous SFX Overlap Fix:** Deduplicates identical sound effects triggered within `120 ms` (e.g., High Morale on 7 stacks at battle start), eliminating ear-splitting audio clipping while keeping music and ambient loops intact.
 - **Equilibris 3.51 Game Menu Buttons:** Adds clickable **Necromancy** and **Summoning** (`Alt+E`) menus directly into the native Adventure Screen `Game Menu` for mouse-only play.
 - **1-Click Language Switcher (`English` / `Русский H4Rus`):** Non-destructive in-memory redirect to `data\h4rus.h4r` (Complete 3.0) or `data\h4rus_eq.h4r` (Equilibris 3.51) — works seamlessly alongside **Heroes4GL FSR** without touching `heroes4.exe` or original `.h4r` files.
 
 ---
 
-## Installation / Установка
+## Installation (EN)
 
-1. Download **`H4Mod_v1.3_with_H4Rus.zip`** from [Releases](https://github.com/sniper02z/H4Mod/releases).
-2. Extract into your HoMM 4 folder (next to `heroes4.exe` for GOG Complete 3.0 or `h4mod.exe` for Equilibris 3.51):
-   - `VERSION.dll`
-   - `H4Mod.dll`
-   - `H4Mod.ini`
-   - `data/h4rus.h4r` *(Complete 3.0)* and `data/h4rus_eq.h4r` *(Equilibris 3.51)*
-3. Launch the game as usual! Configure all options live from the top bar **`Mods`** menu (with Heroes4GL) or by editing `H4Mod.ini`.
-   - To switch to Russian: **`Mods → H4Mod: Language / Язык → Русский (H4Rus)`** (or set `Language=ru` in `H4Mod.ini`).
-
-*(If you only want the standalone Russian localization without H4Mod, download **`H4Rus_Standalone_v1.0.zip`** from Releases and copy `data/new.h4r` for Complete 3.0 or `data/new_mod.h4r` for Equilibris 3.51.)*
+1. Download **`H4Mod_v1.3_with_H4Rus.zip`** (and optionally **`Heroes4GL_1.51_FSR_NIS_Mod.zip`** for modern OpenGL/FSR graphics + top `Mods` menu) from [Releases](https://github.com/sniper02z/H4Mod/releases).
+2. Extract into your HoMM 4 root folder (next to `heroes4.exe` for GOG Complete 3.0 or `h4mod.exe` for Equilibris 3.51). Do **not** replace `heroes4.exe` / `h4mod.exe`.
+3. Launch the game! Toggle any feature live via **`Mods`** in the top bar (or edit `H4Mod.ini`).
+   - Switch language via **`Mods → H4Mod: Language / Язык → Русский (H4Rus)`** (or set `Language=ru` in `H4Mod.ini`).
 
 ### Optional Companion: Heroes4GL 1.51 — AMD FSR & NVIDIA NIS Shader Mod
-- **`Heroes4GL_1.51_FSR_NIS_Mod.zip`** is also attached to [Releases](https://github.com/sniper02z/H4Mod/releases) as an optional companion package (required to get the top-bar **`Mods`** menu for live `H4Mod` settings!).
-- **Credits:** Based on the original **Heroes4GL 1.51** OpenGL wrapper by **Verok (Verokster)** — all credit for the wrapper itself belongs to Verokster. This community shader mod adds **AMD FSR 1.0 (EASU + RCAS)** and **NVIDIA NIS** upscaling/interpolation shaders on top of Heroes4GL 1.51.
+- **Credits:** Based on the original **Heroes4GL 1.51** OpenGL wrapper by **Verok (Verokster)** — all credit for the wrapper itself belongs to Verokster. Adds **AMD FSR 1.0 (EASU + RCAS)** and **NVIDIA NIS** upscaling/interpolation shaders.
 - **Recommended preset:** `Image → Upscaling → None` (or `AMD FSR x2`) + `Image → Interpolation → AMD FSR + RCAS`, `Display → Renderer → Auto / OpenGL 3`, `Options → Cold CPU (ON)`.
-- **Note for Equilibris 3.51 users:** Do not switch editions inside `Mods → Versions Mod` (or remove `mods/versions.mod`).
+- **Equilibris 3.51 note:** Do not switch editions inside `Mods → Versions Mod` (or delete `mods/versions.mod`).
+
+---
+
+## 🇷🇺 Русская версия — Установка и описание
+
+**H4Mod v1.3 + H4Rus** — мод улучшений геймплея, умного ИИ и открытый русский перевод для **Героев Меча и Магии IV**. Работает и на **GOG Complete 3.0 (`heroes4.exe`)**, и на **Equilibris 3.51 (`h4mod.exe`)**, не патча `.exe` и полностью совместим с графическим враппером **Heroes4GL (FSR)**.
+
+### Простая установка (шаг за шагом)
+
+1. Перейдите на страницу **[Релизы (Releases)](https://github.com/sniper02z/H4Mod/releases)** и скачайте:
+   - **`H4Mod_v1.3_with_H4Rus.zip`** — сам мод + открытый русификатор `H4Rus` (обязательно).
+   - **`Heroes4GL_1.51_FSR_NIS_Mod.zip`** — враппер для современной чёткой графики (AMD FSR / NVIDIA NIS) и верхней панели **`Mods`** (настоятельно рекомендуется!).
+2. Распакуйте оба архива прямо в **корневую папку игры** (туда, где лежит `heroes4.exe` для GOG Complete или `h4mod.exe` для Equilibris 3.51), подтвердив слияние папок `data` и `mods`.
+   - ⚠️ **Не заменяйте** оригинальный `heroes4.exe` / `h4mod.exe` никакими старыми русификаторами — иначе перестанут работать и `Heroes4GL`, и `H4Mod`!
+   - *(Для Equilibris 3.51: не переключайте версии в `Mods → Versions Mod`, либо просто удалите файл `mods\versions.mod`.)*
+3. Запустите игру как обычно!
+4. **Как включить русский язык:**
+   - В верхнем меню окна откройте **`Mods` → `H4Mod: Language / Язык` → `Русский (H4Rus)`** и подтвердите перезапуск игры.
+   - *(Если вы ставите без `Heroes4GL` — просто откройте файл `H4Mod.ini` Блокнотом и поменяйте `Language=en` на `Language=ru`.)*
+5. **Рекомендуемые настройки графики в `Heroes4GL` (верхнее меню):**
+   - `Display → Renderer → Auto` (или `OpenGL 3`)
+   - `Image → Upscaling → None` (максимум FPS) или `AMD FSR x2` (максимум чёткости)
+   - `Image → Interpolation → AMD FSR + RCAS`
+   - `Options → Cold CPU` — включить (снижает нагрузку на процессор)
+
+*(Если нужен **только русификатор** без `H4Mod` — скачайте `H4Rus_Standalone_v1.0.zip` и скопируйте `Complete_3.0\data\new.h4r` для GOG Complete 3.0 или `Equilibris_3.51\data\new_mod.h4r` для Equilibris 3.51 в папку `data\` игры.)*
+
+### Что добавляет мод (все опции переключаются на лету в меню `Mods`)
+
+- **Быстрый бой с переигровкой `[X]`:** на экране итогов быстрого боя появляется красная кнопка **`[X]`** (или `Esc`) — если потери не устраивают, жмите `[X]` и переигрывайте бой вручную без потерь и траты маны.
+- **Тихий турбо-автобой (`Mods → H4Mod: Быстрый бой и интерфейс → Симулировать быстрый бой через Автобой`):** быстрый бой честно просчитывается на реальной тактической арене с умным ИИ, без звуков боя (музыка играет дальше), с живой полоской прогресса по оставшемуся здоровью армий (`QUICK COMBAT 0%..99%`), родными портретами, точным опытом по каждому герою и выбором `[✓]` Принять / `[X]` Сразиться вручную.
+- **Умный боевой ИИ (`BetterCombatAI`):** фокусит вражеских тактиков, магов и стрелков, грамотно использует массовые баффы/дебаффы и контроль, бережёт ману на добивании и прикрывает своих хрупких магов за спинами воинов. Можно отдельно включить и для автобоя игрока.
+- **Умный ИИ на карте приключений (`BetterAdventureAI`):** исправляет баг оригинального Лидерства, учит ИИ ценить связки Тактик + Маг, убирает глупое дробление армий и позволяет задать лимит героев ИИ в одной армии (`2`, `3` или `4`).
+- **Точные диапазоны численности (`1-4`, `5-9`...):** прямо к надписям численности добавляются точные пороги из движка игры: `Мало (1-4)`, `Немного (5-9)`, `Группа (10-19)`, `Дюжины (20-49)`, `Десятки (50-99)`, `Свора (100-249)`, `Сотни (250-499)`, `Много (500-999)`, `Полчища (1000-2499)`, `Тысячи (2500+)`.
+- **Фикс громкого наложения звуков:** убирает оглушительный перегруз и хрип, когда одинаковый звук срабатывает сразу на нескольких стеках одновременно (например, высокая мораль в начале боя).
+- **Точный опыт по героям:** всегда показывает заработанный опыт (включая делёжку на каждого героя в быстром бою и после отступлений в Equilibris).
+- **Кнопки Некромантии и Призыва Equilibris в `Game Menu`:** удобно вызывать мышкой без `Alt+E`.
+- **Открытый русификатор `H4Rus`:** ~600 КБ, аккуратные кириллические шрифты `Palatino Linotype`, привычная терминология HoMM 4, правильные падежи в игровых шаблонах и 100% сохранение баланса Equilibris 3.51.
+
+> **Благодарность:** опциональный графический враппер `Heroes4GL_1.51_FSR_NIS_Mod.zip` основан на оригинальном **Heroes4GL 1.51** от **Verok (Verokster)** — все права и благодарность за сам OpenGL-враппер принадлежат ему; в нашу сборку добавлены только шейдеры AMD FSR 1.0 (EASU + RCAS) и NVIDIA NIS.
 
 ---
 
 ## Building from Source
 
 ### H4Mod (`src/H4Mod`)
-Requires [Zig 0.14+](https://ziglang.org/) (used as a zero-setup 32-bit x86 Windows C++17 cross-compiler):
+Requires [Zig 0.14+](https://ziglang.org/):
 
 ```powershell
 # Clean Release build (DebugLog=0 by default)
@@ -70,17 +105,8 @@ powershell -ExecutionPolicy Bypass -File src\H4Mod\build.ps1 -DebugLog -ZigExe p
 Requires Python 3.10+:
 
 ```powershell
-# Repack Complete 3.0 & Equilibris 3.51 archives from cached translations + polish overrides
 python src\H4Rus\translate_h4.py --pack-only
 ```
-
----
-
-## Compatibility
-- **Heroes of Might and Magic IV: Complete 3.0** (GOG / retail `heroes4.exe`) — **Verified**
-- **Equilibris 3.51** (`h4mod.exe`) — **Verified**
-- **Heroes4GL 1.51+ / FSR Wrapper** (`DDRAW.dll`) — **Fully compatible**
-- Every binary hook verifies exact byte signatures before patching and aborts safely on unsupported executables.
 
 ## License
 MIT License. See [LICENSE](LICENSE).
