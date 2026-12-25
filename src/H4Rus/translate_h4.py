@@ -438,6 +438,27 @@ def make_override_key(file_lower: str, row_key: str, col: int, en_text: str) -> 
     return f"{file_lower}||{row_key}||{col}||{en_text}"
 
 
+# HoMM 4's template formatter (0x0074FB30) passes (signed char) to MSVC isalnum(),
+# which indexes negative offsets before _pctype for CP1251 bytes >= 0x80.
+# In particular, Russian guillemets « (0xAB) and » (0xBB) return isalnum == TRUE,
+# causing «%hero_class» or %skill_name» to be tokenized as a single unknown token
+# and left UNSUBSTITUTED in-game! ASCII '"' (0x22), '.' (0x2E), etc. are 100% safe.
+_GUILLEMET_PH_BOTH = re.compile(r"«(%[A-Za-z_][A-Za-z0-9_]*)»")
+_GUILLEMET_PH_OPEN = re.compile(r"«(%[A-Za-z_][A-Za-z0-9_]*)")
+_GUILLEMET_PH_CLOSE_PUNCT = re.compile(r"(%[A-Za-z_][A-Za-z0-9_]*)»([.,!?;:])")
+_GUILLEMET_PH_CLOSE = re.compile(r"(%[A-Za-z_][A-Za-z0-9_]*)»")
+
+
+def sanitize_placeholder_boundaries(text: str) -> str:
+    if "%" not in text:
+        return text
+    text = _GUILLEMET_PH_BOTH.sub(r'"\1"', text)
+    text = _GUILLEMET_PH_OPEN.sub(r'"\1', text)
+    text = _GUILLEMET_PH_CLOSE_PUNCT.sub(r"\1\2»", text)
+    text = _GUILLEMET_PH_CLOSE.sub(r'\1"', text)
+    return text
+
+
 def apply_translations_to_entries(entries, cache: Dict[str, str], overrides: Optional[Dict[str, str]] = None) -> Tuple[List[Tuple[str, str, bytes, int, bytes]], int, int]:
     out_entries = []
     translated_cells = 0
@@ -466,6 +487,7 @@ def apply_translations_to_entries(entries, cache: Dict[str, str], overrides: Opt
                     ck = make_cache_key(tag, en)
                     ru = cache.get(ck)
                 if ru is not None:
+                    ru = sanitize_placeholder_boundaries(ru)
                     row[c] = ru.encode("cp1251")
                     translated_cells += 1
                 else:
