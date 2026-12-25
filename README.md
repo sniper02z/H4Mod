@@ -43,7 +43,7 @@ Bundled with **H4Rus**, a lightweight (~600 KB) open-source Russian localization
 
 ### Optional Companion: Heroes4GL 1.51 — AMD FSR & NVIDIA NIS Shader Mod
 - **Credits:** Based on the original **Heroes4GL 1.51** OpenGL wrapper by **Verok (Verokster)** — all credit for the wrapper itself belongs to Verokster. Adds **AMD FSR 1.0 (EASU + RCAS)** and **NVIDIA NIS** upscaling/interpolation shaders.
-- **Recommended preset:** `Image → Upscaling → None` (or `AMD FSR x2`) + `Image → Interpolation → AMD FSR + RCAS`, `Display → Renderer → Auto / OpenGL 3`, `Options → Cold CPU (ON)`.
+- **Recommended preset:** `Image → Upscaling → None` (or `AMD FSR x2`) + `Image → Interpolation → AMD FSR EASU or RCAS`, `Display → Renderer → Auto / OpenGL 3`, `Options → Cold CPU (ON)`.
 - **Equilibris 3.51 note:** Do not switch editions inside `Mods → Versions Mod` (or delete `mods/versions.mod`).
 
 ---
