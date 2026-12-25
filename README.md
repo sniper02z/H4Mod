@@ -66,8 +66,8 @@ Bundled with **H4Rus**, a lightweight (~600 KB) open-source Russian localization
    - *(Если вы ставите без `Heroes4GL` — просто откройте файл `H4Mod.ini` Блокнотом и поменяйте `Language=en` на `Language=ru`.)*
 5. **Рекомендуемые настройки графики в `Heroes4GL` (верхнее меню):**
    - `Display → Renderer → Auto` (или `OpenGL 3`)
-   - `Image → Upscaling → None` (максимум FPS) или `AMD FSR x2` (максимум чёткости)
-   - `Image → Interpolation → AMD FSR + RCAS`
+   - `Image → Upscaling → None` (максимум FPS) или `AMD FSR x2` (красивее картинка)
+   - `Image → Interpolation → AMD FSR (EASU)` (мягкое слгаживание) или AMD FSR + (RCAS) (максимальная четкость)
    - `Options → Cold CPU` — включить (снижает нагрузку на процессор)
 
 *(Если нужен **только русификатор** без `H4Mod` — скачайте `H4Rus_Standalone_v1.0.zip` и скопируйте `Complete_3.0\data\new.h4r` для GOG Complete 3.0 или `Equilibris_3.51\data\new_mod.h4r` для Equilibris 3.51 в папку `data\` игры.)*
