@@ -45,6 +45,12 @@ Bundled with **H4Rus**, a lightweight (~600 KB) open-source Russian localization
 
 *(If you only want the standalone Russian localization without H4Mod, download **`H4Rus_Standalone_v1.0.zip`** from Releases and copy `data/new.h4r` for Complete 3.0 or `data/new_mod.h4r` for Equilibris 3.51.)*
 
+### Optional Companion: Heroes4GL 1.51 — AMD FSR & NVIDIA NIS Shader Mod
+- **`Heroes4GL_1.51_FSR_NIS_Mod.zip`** is also attached to [Releases](https://github.com/sniper02z/H4Mod/releases) as an optional companion package (required to get the top-bar **`Mods`** menu for live `H4Mod` settings!).
+- **Credits:** Based on the original **Heroes4GL 1.51** OpenGL wrapper by **Verok (Verokster)** — all credit for the wrapper itself belongs to Verokster. This community shader mod adds **AMD FSR 1.0 (EASU + RCAS)** and **NVIDIA NIS** upscaling/interpolation shaders on top of Heroes4GL 1.51.
+- **Recommended preset:** `Image → Upscaling → None` (or `AMD FSR x2`) + `Image → Interpolation → AMD FSR + RCAS`, `Display → Renderer → Auto / OpenGL 3`, `Options → Cold CPU (ON)`.
+- **Note for Equilibris 3.51 users:** Do not switch editions inside `Mods → Versions Mod` (or remove `mods/versions.mod`).
+
 ---
 
 ## Building from Source
