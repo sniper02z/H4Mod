@@ -115,6 +115,11 @@ static void WriteDefaultIni() {
         "; from playing simultaneously on top of each other and causing loud audio clipping.\r\n"
         "FixSoundOverlap=1\r\n"
         "\r\n"
+        "[LevelUp]\r\n"
+        "; SkillChoiceMode: 0 = Standard (3 skills, vanilla), 1 = Extended (6 skills), 2 = All Skills\r\n"
+        "; All modes strictly respect map-disabled skills, the 5-branch limit, and skill prerequisites.\r\n"
+        "SkillChoiceMode=0\r\n"
+        "\r\n"
         "[AI]\r\n"
         "; BetterCombatAI=1 (SEPARATE MODULE - ai_combat.cpp): Fast 1-ply tactical combat evaluator:\r\n"
         ";   - Prioritizes enemy Tacticians, Mages with mana, and dangerous ranged stacks\r\n"
@@ -167,6 +172,8 @@ void LoadConfig() {
     g_cfg.equiMenuButtons   = GetPrivateProfileIntA("EquilibrisUI", "EquiMenuButtons", 1, g_iniPath) != 0;
     g_cfg.showQuantityRanges= GetPrivateProfileIntA("EquilibrisUI", "ShowQuantityRanges", 1, g_iniPath) != 0;
     g_cfg.fixSoundOverlap   = GetPrivateProfileIntA("Audio", "FixSoundOverlap", 1, g_iniPath) != 0;
+    g_cfg.skillChoiceMode   = GetPrivateProfileIntA("LevelUp", "SkillChoiceMode", 0, g_iniPath);
+    if (g_cfg.skillChoiceMode < 0 || g_cfg.skillChoiceMode > 2) g_cfg.skillChoiceMode = 0;
     g_cfg.equiButtonX       = GetPrivateProfileIntA("EquilibrisUI", "EquiButtonX", 12, g_iniPath);
     g_cfg.equiButtonY       = GetPrivateProfileIntA("EquilibrisUI", "EquiButtonY", 12, g_iniPath);
     g_cfg.betterCombatAi            = GetPrivateProfileIntA("AI", "BetterCombatAI", 1, g_iniPath) != 0;
@@ -197,6 +204,7 @@ void SaveConfig() {
     writeBool("EquilibrisUI", "EquiMenuButtons", g_cfg.equiMenuButtons);
     writeBool("EquilibrisUI", "ShowQuantityRanges", g_cfg.showQuantityRanges);
     writeBool("Audio", "FixSoundOverlap", g_cfg.fixSoundOverlap);
+    writeInt ("LevelUp", "SkillChoiceMode", g_cfg.skillChoiceMode);
     writeBool("AI", "BetterCombatAI", g_cfg.betterCombatAi);
     writeBool("AI", "ApplyCombatAiToAutoCombat", g_cfg.applyCombatAiToAutoCombat);
     writeBool("AI", "BetterAdventureAI", g_cfg.betterAdventureAi);

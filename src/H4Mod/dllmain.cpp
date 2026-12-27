@@ -6,6 +6,7 @@ namespace h4mod {
     bool InstallEquilibrisUiHooks();
     bool InstallCombatAiHooks();
     bool InstallAdventureAiHooks();
+    bool InstallSkillTreeHooks();
     bool InstallPanelMenuHook();
 }
 
@@ -53,6 +54,7 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
         h4mod::InstallEquilibrisUiHooks();
         h4mod::InstallCombatAiHooks();
         h4mod::InstallAdventureAiHooks();
+        h4mod::InstallSkillTreeHooks();
         h4mod::InstallPanelMenuHook();
         h4mod::Log("H4Mod v1.3 initialization complete.");
     }

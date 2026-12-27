@@ -35,7 +35,10 @@ constexpr UINT IDM_H4MOD_FIX_SFX_OVERLAP    = 0xD40E;
 constexpr UINT IDM_H4MOD_LANG_EN            = 0xD40F;
 constexpr UINT IDM_H4MOD_LANG_RU            = 0xD410;
 constexpr UINT IDM_H4MOD_QTY_RANGES         = 0xD411;
-constexpr UINT IDM_H4MOD_LAST               = 0xD414;
+constexpr UINT IDM_H4MOD_SKILL_STD          = 0xD412;
+constexpr UINT IDM_H4MOD_SKILL_EXT6         = 0xD413;
+constexpr UINT IDM_H4MOD_SKILL_TREE         = 0xD414;
+constexpr UINT IDM_H4MOD_LAST               = 0xD418;
 
 static HWND    g_targetHwnd    = nullptr;
 static WNDPROC g_origWndProc   = nullptr;
@@ -129,6 +132,11 @@ static void SyncMenuCheckmarks(HMENU hMods) {
     EnableMenuItem(hMods, IDM_H4MOD_LANG_RU, MF_BYCOMMAND | (rusAvail ? MF_ENABLED : MF_GRAYED));
     UINT langId = (g_cfg.russianLanguage && rusAvail) ? IDM_H4MOD_LANG_RU : IDM_H4MOD_LANG_EN;
     CheckMenuRadioItem(hMods, IDM_H4MOD_LANG_EN, IDM_H4MOD_LANG_RU, langId, MF_BYCOMMAND);
+
+    UINT skId = IDM_H4MOD_SKILL_STD;
+    if (g_cfg.skillChoiceMode == 1) skId = IDM_H4MOD_SKILL_EXT6;
+    else if (g_cfg.skillChoiceMode == 2) skId = IDM_H4MOD_SKILL_TREE;
+    CheckMenuRadioItem(hMods, IDM_H4MOD_SKILL_STD, IDM_H4MOD_SKILL_TREE, skId, MF_BYCOMMAND);
 }
 
 static void EnsureH4ModItemsInMenu(HWND hwnd) {
@@ -210,6 +218,20 @@ static void EnsureH4ModItemsInMenu(HWND hwnd) {
         AppendMenuW(hMods, MF_POPUP, reinterpret_cast<UINT_PTR>(hQcSub),
             ru ? L"H4Mod: Быстрый бой и интерфейс"
                : L"H4Mod: Quick Combat && UI");
+    }
+
+    // 3b. Level-Up Skill Choice mode submenu (Standard 3 / Extended 6 / All Branches Tree)
+    HMENU hSkillSub = CreatePopupMenu();
+    if (hSkillSub) {
+        AppendMenuW(hSkillSub, MF_STRING, IDM_H4MOD_SKILL_STD,
+            ru ? L"Стандарт (3 случайных навыка)" : L"Standard (3 Random Skills)");
+        AppendMenuW(hSkillSub, MF_STRING, IDM_H4MOD_SKILL_EXT6,
+            ru ? L"Расширенный (6 навыков)" : L"Extended (6 Skills)");
+        AppendMenuW(hSkillSub, MF_STRING, IDM_H4MOD_SKILL_TREE,
+            ru ? L"Все навыки" : L"All Skills");
+        AppendMenuW(hMods, MF_POPUP, reinterpret_cast<UINT_PTR>(hSkillSub),
+            ru ? L"H4Mod: Выбор навыков при повышении"
+               : L"H4Mod: Level-Up Skill Choice");
     }
 
     // 4. Language switcher submenu (English / Русский H4Rus without overwriting original game files!)
@@ -301,6 +323,18 @@ static bool HandleH4ModCommand(HWND hwnd, UINT cmd) {
         case IDM_H4MOD_FIX_SFX_OVERLAP:
             g_cfg.fixSoundOverlap = !g_cfg.fixSoundOverlap;
             Log("PanelMenu: FixSoundOverlap = %d", (int)g_cfg.fixSoundOverlap);
+            break;
+        case IDM_H4MOD_SKILL_STD:
+            g_cfg.skillChoiceMode = 0;
+            Log("PanelMenu: SkillChoiceMode = 0 (Standard 3)");
+            break;
+        case IDM_H4MOD_SKILL_EXT6:
+            g_cfg.skillChoiceMode = 1;
+            Log("PanelMenu: SkillChoiceMode = 1 (Extended 6)");
+            break;
+        case IDM_H4MOD_SKILL_TREE:
+            g_cfg.skillChoiceMode = 2;
+            Log("PanelMenu: SkillChoiceMode = 2 (All Branches Tree)");
             break;
         case IDM_H4MOD_LANG_EN:
         case IDM_H4MOD_LANG_RU: {

@@ -29,6 +29,7 @@ struct Config {
     bool equiMenuButtons = true;      // Add localized Necromancy & Summoning items to Game Menu (Equilibris 3.51)
     bool fixSoundOverlap = true;      // Prevent simultaneous identical SFX stacking/clipping (e.g. High Morale)
     bool showQuantityRanges = true;   // Show exact numeric ranges in vague creature counts: e.g. Few (1-4), Band (10-19)
+    int  skillChoiceMode = 0;         // Level-up skills: 0 = Standard (3), 1 = Extended (6), 2 = All Skills
     int  equiButtonX = 12;
     int  equiButtonY = 12;
     // Separate AI Overhaul toggles ([AI] section in H4Mod.ini)
